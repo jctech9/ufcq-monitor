@@ -1,0 +1,74 @@
+name: Monitorar e publicar
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "monitor.py"
+      - "sites.json"
+      - "requirements.txt"
+      - "site/**"
+      - ".github/workflows/monitor.yml"
+  schedule:
+    - cron: "17,47 * * * *"
+      timezone: "America/Sao_Paulo"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  monitor-and-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Baixar código
+        uses: actions/checkout@v7
+
+      - name: Configurar Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar dependências
+        run: python -m pip install -r requirements.txt
+
+      - name: Restaurar histórico
+        uses: actions/cache/restore@v6
+        with:
+          path: data/history.json
+          key: status-history-${{ github.run_id }}
+          restore-keys: |
+            status-history-
+
+      - name: Monitorar UFC Quixadá
+        run: python monitor.py
+
+      - name: Salvar histórico
+        uses: actions/cache/save@v6
+        with:
+          path: data/history.json
+          key: status-history-${{ github.run_id }}
+
+      - name: Configurar GitHub Pages
+        uses: actions/configure-pages@v6
+
+      - name: Preparar site
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+      - name: Publicar no GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Monitor público de disponibilidade da UFC Quixadá.">
+    <meta name="theme-color" content="#153f36">
+    <link rel="icon" href="https://www.quixada.ufc.br/wp-content/themes/ufc-quixada/favicon.ico">
+    <link rel="stylesheet" href="style.css">
+    <title>UFCQ Monitor</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-content">
+        <div class="identity">
+          <img
+            class="identity-mark"
+            src="https://www.quixada.ufc.br/wp-content/themes/ufc-quixada/favicon.ico"
+            alt=""
+            width="40"
+            height="40"
+          >
+          <div>
+            <p class="eyebrow">Monitor público</p>
+            <h1>UFCQ Monitor</h1>
+          </div>
+        </div>
+        <a id="service-link" class="service-link" href="https://www.quixada.ufc.br/" target="_blank" rel="noreferrer">
+          Abrir site <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <section class="status-band" aria-live="polite">
+        <div class="container status-content">
+          <div>
+            <div id="status-label" class="status-label loading">
+              <span class="status-dot" aria-hidden="true"></span>
+              Carregando status
+            </div>
+            <h2 id="status-title">Consultando o serviço</h2>
+            <p id="status-detail" class="status-detail">Aguarde os dados mais recentes.</p>
+          </div>
+          <div class="last-check">
+            <span>Última verificação</span>
+            <strong id="last-check">--</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="container metrics" aria-label="Métricas atuais">
+        <article class="metric">
+          <span>Disponibilidade em 7 dias</span>
+          <strong id="uptime">--</strong>
+          <small id="check-count">Nenhuma medição</small>
+        </article>
+        <article class="metric">
+          <span>Latência atual</span>
+          <strong id="latency">--</strong>
+          <small>Alerta acima de 2.000 ms</small>
+        </article>
+        <article class="metric">
+          <span>Resposta HTTP</span>
+          <strong id="http-status">--</strong>
+          <small id="final-url">Sem resposta</small>
+        </article>
+        <article class="metric">
+          <span>Certificado SSL</span>
+          <strong id="ssl-days">--</strong>
+          <small id="ssl-expiry">Sem informação</small>
+        </article>
+      </section>
+
+      <section class="section-band">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Desempenho</p>
+              <h2>Latência recente</h2>
+            </div>
+            <p id="latency-summary">Aguardando medições</p>
+          </div>
+          <div id="latency-chart" class="latency-chart" role="img" aria-label="Histórico recente de latência"></div>
+        </div>
+      </section>
+
+      <section class="container checks-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Histórico</p>
+            <h2>Últimas verificações</h2>
+          </div>
+          <p id="incident-count">Nenhum incidente registrado</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Horário</th>
+                <th>Estado</th>
+                <th>HTTP</th>
+                <th>Latência</th>
+                <th>SSL</th>
+              </tr>
+            </thead>
+            <tbody id="checks-body">
+              <tr><td colspan="5" class="empty-state">Carregando verificações</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer-content">
+        <span>Status gerado automaticamente pelo GitHub Actions.</span>
+        <span id="generated-at"></span>
+      </div>
+    </footer>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "defaults": {
+    "timeout_seconds": 15,
+    "latency_warning_ms": 2000,
+    "ssl_warning_days": 14
+  },
+  "history_retention_days": 7,
+  "sites": [
+    {
+      "id": "ufc-quixada",
+      "name": "UFC Quixadá",
+      "url": "https://www.quixada.ufc.br/"
+    }
+  ]
+}

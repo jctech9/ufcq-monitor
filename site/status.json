@@ -1,0 +1,40 @@
+{
+  "generated_at": "2026-07-11T22:07:14.063306Z",
+  "overall_status": "operational",
+  "services": [
+    {
+      "id": "ufc-quixada",
+      "name": "UFC Quixadá",
+      "url": "https://www.quixada.ufc.br/",
+      "status": "operational",
+      "available": true,
+      "http_status": 200,
+      "latency_ms": 770,
+      "final_url": "https://www.quixada.ufc.br/",
+      "ssl": {
+        "enabled": true,
+        "valid": true,
+        "expires_at": "2026-11-11T17:36:10Z",
+        "days_remaining": 122,
+        "error": null
+      },
+      "checked_at": "2026-07-11T22:07:14.063306Z",
+      "error": null,
+      "uptime_percent": 100.0,
+      "total_checks": 1,
+      "incident_count": 0
+    }
+  ],
+  "history": [
+    {
+      "service_id": "ufc-quixada",
+      "checked_at": "2026-07-11T22:07:14.063306Z",
+      "status": "operational",
+      "available": true,
+      "http_status": 200,
+      "latency_ms": 770,
+      "ssl_valid": true,
+      "error": null
+    }
+  ]
+}
