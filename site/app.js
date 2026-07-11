@@ -30,7 +30,15 @@ const setText = (id, value) => {
 };
 
 function renderStatus(service, generatedAt) {
-  const copy = labels[service.status] || labels.outage;
+  const hasSslWarning =
+    service.available && service.ssl.enabled && service.ssl.valid === false;
+  const copy = hasSslWarning
+    ? {
+        badge: "Alerta SSL",
+        title: "Site online com alerta no certificado",
+        detail: "O site respondeu, mas a cadeia do certificado SSL não pôde ser validada.",
+      }
+    : labels[service.status] || labels.outage;
   const label = document.getElementById("status-label");
   label.className = `status-label ${service.status}`;
   label.lastChild.textContent = copy.badge;
